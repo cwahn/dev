@@ -10,11 +10,11 @@ const BASH_COMPLETION: &str = r#"_dev() {
 
     case "${prev}" in
         dev)
-            COMPREPLY=( $(compgen -W "ls rm completions" -- "${cur}") )
+            COMPREPLY=( $(compgen -W "ls rm kill completions" -- "${cur}") )
             COMPREPLY+=( $(compgen -d -- "${cur}") )
             COMPREPLY+=( $(compgen -f -- "${cur}") )
             ;;
-        rm)
+        rm|kill)
             local sessions=$(dev --_session-names 2>/dev/null)
             COMPREPLY=( $(compgen -W "${sessions}" -- "${cur}") )
             ;;
@@ -26,7 +26,7 @@ const BASH_COMPLETION: &str = r#"_dev() {
             COMPREPLY+=( $(compgen -f -- "${cur}") )
             ;;
         *)
-            COMPREPLY=( $(compgen -W "ls rm completions" -- "${cur}") )
+            COMPREPLY=( $(compgen -W "ls rm kill completions" -- "${cur}") )
             COMPREPLY+=( $(compgen -d -- "${cur}") )
             COMPREPLY+=( $(compgen -f -- "${cur}") )
             ;;
@@ -39,16 +39,18 @@ complete -F _dev dev
 const ZSH_COMPLETION: &str = r#"#compdef dev
 
 _dev() {
-    case $words[1] in
-        rm)
-            (( CURRENT == 2 )) || return
+    case $words[2] in
+        rm|kill)
+            (( CURRENT == 3 )) || return
             local -a sessions
             sessions=(${(f)"$(dev --_session-names 2>/dev/null)"})
             compadd -a sessions
             ;;
         completions)
-            (( CURRENT == 2 )) || return
+            (( CURRENT == 3 )) || return
             compadd bash zsh fish
+            ;;
+        ls|--list)
             ;;
         -n)
             _files
@@ -57,7 +59,7 @@ _dev() {
             ;;
         *)
             _files
-            compadd ls rm completions
+            compadd -a -- ls rm kill completions
             ;;
     esac
 }
