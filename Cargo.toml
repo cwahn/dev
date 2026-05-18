@@ -1,0 +1,9 @@
+[package]
+name = "dev"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+anstyle = "1"
+shellexpand = "3"
