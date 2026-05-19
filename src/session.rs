@@ -163,7 +163,7 @@ pub fn cmd_create(target: &str, force_new: bool) {
             let pane_id = String::from_utf8_lossy(&output.stdout).trim().to_string();
             if !pane_id.is_empty() {
                 Command::new("tmux")
-                    .args(["send-keys", "-t", &pane_id, "opencode .", "Enter"])
+                    .args(["send-keys", "-t", &pane_id, "opencode . --port", "Enter"])
                     .status()
                     .ok();
             }
